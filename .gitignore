@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.rdb
+redis-deployment-backup.yaml
+redis-restore-helper.yaml

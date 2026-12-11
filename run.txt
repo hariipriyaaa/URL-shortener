@@ -1,0 +1,31 @@
+minikube start
+
+eval $(minikube docker-env)
+
+docker build -t url-shortener .
+
+kubectl apply -f redis-deployment.yaml
+kubectl apply -f redis-service.yaml
+
+kubectl apply -f url-shortener-deployment.yaml
+kubectl apply -f url-shortener-service.yaml
+
+kubectl get pods
+
+minikube service url-shortener-service
+
+
+curl -X POST http://127.0.0.1:<PORT>/shorten \
+-H "Content-Type: application/json" \
+-d '{"url": "https://www.google.com/search?q=cloud+computing"}'
+
+curl -L http://127.0.0.1:<PORT>/<short_id>
+
+minikube addons enable metrics-server
+
+kubectl apply -f url-shortener-hpa.yaml
+
+kubectl get hpa -w
+
+while true; do curl http://127.0.0.1:64428/; done
+
