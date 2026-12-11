@@ -1,4 +1,4 @@
-﻿name: Python Tests
+name: Python Tests
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout repository
@@ -29,3 +29,4 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest -v
+
